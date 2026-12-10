@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081516-CE0A-BogartJimenezSalazarConstantHomomorphismDepth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist strongly polynomial sequences $(G_q)_{q\\ge 0}$ and $(H_n)_{n\\ge 0}$ of finite simple graphs, polynomials $f_q\\in\\mathbb{Q}[x]$ for $q\\in\\mathbb{N}$, and a numerical degree polynomial $g\\in\\mathbb{Q}[x]$ of positive degree such that\n$$\n\\operatorname{hom}(G_q,H_n)=f_q(n)\\qquad(q,n\\in\\mathbb{N})\n$$\nand the sequence $(f_q)$ has a maximal uniform integer depth?\n\nIn this formulation, maximal uniform integer depth means that some integer $d\\ge -1$ satisfies the two-level conditions below with depth $d$ on $S=\\{q\\in\\mathbb{N}:g(q)\\ge 0\\}$ and depth $-1$ outside $S$. For the same $(f_q)$ and $g$, no larger integer $d'>d$ satisfies those conditions with depth $d'$ on $S$.",
+          "title": "Constant Depth of Graph Homomorphism Counts (Bogart–Jiménez-Salazar, Question 3.19)",
+          "value": "The question asks whether the degree of a graph homomorphism polynomial can grow with the source parameter while only a fixed number of leading coefficients depend polynomially on that parameter."
+        },
+        "zh": {
+          "statement": "是否存在两个由有限简单图组成的强多项式序列 $(G_q)_{q\\ge 0}$ 和 $(H_n)_{n\\ge 0}$、对每个 $q\\in\\mathbb{N}$ 给定的多项式 $f_q\\in\\mathbb{Q}[x]$，以及次数为正的数值多项式 $g\\in\\mathbb{Q}[x]$ 作为次数函数，使得\n$$\n\\operatorname{hom}(G_q,H_n)=f_q(n)\\qquad(q,n\\in\\mathbb{N})\n$$\n且序列 $(f_q)$ 存在最大的统一整数深度？\n\n这里的最大统一整数深度指存在整数 $d\\ge -1$，使在 $S=\\{q\\in\\mathbb{N}:g(q)\\ge 0\\}$ 上取深度 $d$、在 $S$ 外取深度 $-1$ 时满足下述两层条件。固定同一 $(f_q)$ 和 $g$，在 $S$ 上取任何更大的整数深度 $d'>d$ 都无法满足这些条件。",
+          "title": "图同态计数的常值深度（Bogart–Jiménez-Salazar，问题 3.19）",
+          "value": "这道题把图同态计数多项式的次数增长与最高次系数的多项式性联系起来。它询问次数能否随源图参数增长，同时只有固定数目的最高次系数按该参数呈多项式变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tristram Bogart",
+          "Santiago Jiménez-Salazar"
+        ],
+        "locator": "§3, Question 3.19, printed and PDF p. 14.",
+        "path": "README.md",
+        "prior_credit": "Bogart and Jiménez-Salazar posed Question 3.19 in version 1. The cited TrureTuring theorem proves the maximal uniform integer depth formulation by constructing strongly polynomial families with degree function q + 5 and maximal uniform depth 1.",
+        "revision": "f37443d09dcb219fe270782070ffa47d992f5888",
+        "sha256": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc"
+      },
+      "state": "preparing",
+      "target_digest": "a7720dbab776c1c82f662cf4aacf22b8f962ce4c4af7d551a12b065e8ffc1478"
+    }
+  }
 }
