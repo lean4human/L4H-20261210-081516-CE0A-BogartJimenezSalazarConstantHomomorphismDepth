@@ -24,6 +24,30 @@
           "value": "这道题把图同态计数多项式的次数增长与最高次系数的多项式性联系起来。它询问次数能否随源图参数增长，同时只有固定数目的最高次系数按该参数呈多项式变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero parameter and empty graphs are included. On the negative-degree branch the polynomial is zero and the depth is minus one. A codegree greater than the degree has coefficient zero and a depth of minus one tests no coefficient.",
+        "correspondence": {
+          "conclusion": "There are witnesses whose counts agree with their polynomials for all natural indices and whose two-level conditions hold at a uniform integer depth that no larger uniform integer depth attains for the same polynomials.",
+          "correspondence": "Finite simple graphs are represented by finite labelled carriers. The degree comparison uses a nonzero polynomial on the nonnegative-degree set, while a guarded natural subtraction implements the codegree convention.",
+          "definitions": "Definitions 1.1 and 1.2 specify the numerical degree polynomial and guarded coefficient condition. The opening of section three specifies graph homomorphisms, and Definition 3.2 specifies strong polynomiality.",
+          "hypotheses": "Each of the two existential graph families is strongly polynomial. The degree polynomial takes integer values at all integer arguments, is eventually nonnegative, and has positive degree.",
+          "reviewer": "site-review-MHcv07lzZAlsXi1hLAXLED42X01eAbQ0ZstEreCJUkw",
+          "scope": "The source wording is constant depth. The frozen formulation adopts the dossier reading of a largest uniform integer over the full nonnegative-degree set, with the paper’s extension outside that set. The proposition concerns Question 3.19.",
+          "source_statement": "Question 3.19 on page fourteen asks whether homomorphism counts between two strongly polynomial families can have constant depth while their degree function is a polynomial of positive degree."
+        },
+        "dependencies": "The target imports Mathlib for finite simple graphs, polynomial evaluation, and cardinality. It defines its own homomorphism count, strong polynomiality, and depth conditions. The separate affirmative proof cites the fixed Trureturing declaration.",
+        "domains": "The two graph parameters and all coefficient indices are natural numbers including zero. Numericality quantifies over every integer, and the coefficient, counting, and degree polynomials have rational coefficients.",
+        "evidence": {
+          "audit_sha256": "8f673fdd3535f63e197b37609383c33336381eb58aff41d3642e37e8a72ca5a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8f8fd39cc5b64ebbda2866612a662222849eaabacc76f8a58da71f1327a6755"
+        },
+        "nonvacuity": "Remark 1.5 points out that a depth of minus one has no coefficient requirements. Requiring a largest uniform integer prevents infinite-depth families from qualifying through an arbitrary finite depth choice.",
+        "preparer": "site-publication-f37443d09dcb219fe270782070ffa47d992f5888",
+        "reviewer": "site-review-MHcv07lzZAlsXi1hLAXLED42X01eAbQ0ZstEreCJUkw",
+        "source_sha256": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc",
+        "target_digest": "a7720dbab776c1c82f662cf4aacf22b8f962ce4c4af7d551a12b065e8ffc1478"
+      },
       "source": {
         "authors": [
           "Tristram Bogart",
@@ -35,7 +59,7 @@
         "revision": "f37443d09dcb219fe270782070ffa47d992f5888",
         "sha256": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a7720dbab776c1c82f662cf4aacf22b8f962ce4c4af7d551a12b065e8ffc1478"
     }
   }

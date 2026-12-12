@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each natural index varies independently and may be zero. The degree and zero-polynomial branches are governed by the sign of the degree polynomial.",
+      "clause": "families-counts-and-growing-degree",
+      "conclusion": "The equality gives the actual integer count in the rationals, and the same witnesses satisfy the two-level and larger-depth exclusion conjuncts.",
+      "definitions": "A finite graph is labelled by an initial finite segment. Evaluation of the counting polynomial uses the target graph index, and the homomorphisms go from the source family to the target family.",
+      "dependencies": "Mathlib supplies simple graphs and rational polynomial evaluation. The target supplies the counting and two-level predicates used in the conclusion.",
+      "hypotheses": "Both families carry separate strong polynomiality conditions. The degree function is subject to numericality, eventual nonnegativity, and positive polynomial degree.",
+      "nonvacuity": "Positive polynomial degree excludes constant degree functions. The equality links every counting polynomial to actual graph counts.",
+      "quantifiers": "Two sizes and two dependent graph families, the counting polynomial family, the degree polynomial, and the depth are existential. The two counting indices are independently universal.",
+      "scope_and_credit": "Bogart and Jiménez-Salazar posed the existence question on page fourteen. The Trureturing theorem is an affirmative solution of the frozen interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with no vertices is allowed. There is one map from the empty graph to any target, while a nonempty graph has no map to an empty target.",
+      "clause": "homomorphism-count",
+      "conclusion": "The cardinality is the ordered source-to-target homomorphism count of section three, used both for test graphs and for the final graph pair.",
+      "definitions": "The subtype predicate requires each source edge to map to a target edge. The cardinality gives the number of functions satisfying that predicate.",
+      "dependencies": "The definition uses the cardinality of a finite subtype of functions and the adjacency relations of the two Mathlib simple graphs.",
+      "hypotheses": "Source and target are finite simple graphs. The definition imposes only adjacency preservation on functions between their carriers.",
+      "nonvacuity": "The count retains information about edges through the subtype predicate. Adjacent source vertices cannot map to a single loopless target vertex.",
+      "quantifiers": "The definition counts all functions between the two finite carriers for which preservation holds for every pair of source vertices.",
+      "scope_and_credit": "The count follows the definition on page eight. Page nine separately introduces injective homomorphisms as a different counting operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantification includes the empty test graph and index zero. Rational coefficients suffice by interpolation of any polynomial with integer values at natural indices.",
+      "clause": "strong-polynomiality",
+      "conclusion": "The same polynomial works at every parameter for a given test graph. This supplies the all-index condition in Definition 3.2.",
+      "definitions": "Strong polynomiality consists of equality between the homomorphism count from the chosen test graph and the evaluation of its polynomial at each index.",
+      "dependencies": "The condition uses the target’s homomorphism count and the rational polynomial type. Relabelling a finite graph preserves the counts.",
+      "hypotheses": "The test graph is arbitrary and fixed for an individual count sequence. Its vertex size and its edge relation both vary in the universal quantification.",
+      "nonvacuity": "Because polynomial choice precedes the index quantifier, the requirement imposes genuine polynomial dependence across the entire sequence.",
+      "quantifiers": "For every finite test graph a polynomial is chosen before the sequence parameter is universally quantified. Both graph families satisfy this requirement separately.",
+      "scope_and_credit": "Definition 3.2 is on page nine. Its distinction between strong and eventual polynomiality is retained in the two hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative integer inputs are included for numericality, and negative values at small natural indices remain permitted by eventual nonnegativity.",
+      "clause": "numerical-degree",
+      "conclusion": "The polynomial is integer-valued on all integers and its nonnegative-degree set contains a full natural tail.",
+      "definitions": "The numerical predicate evaluates the rational polynomial at cast integers and compares each value with the cast of an integer.",
+      "dependencies": "Numericality and the eventual sign conjunct occur in the two-level predicate for the same degree polynomial used in the outer proposition.",
+      "hypotheses": "The eventual sign requirement is imposed in addition to integer-valuedness and is checked over natural graph indices.",
+      "nonvacuity": "The tail condition ensures infinitely many indices at which the polynomial degree and the relevant coefficient conditions are meaningful.",
+      "quantifiers": "Numericality requires an integer value for every integer input. Eventual nonnegativity requires one natural threshold that works at every index beyond it.",
+      "scope_and_credit": "Definitions 1.1 and 1.2 on page two separate the all-integer evaluation condition from the eventually nonnegative condition on natural indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An evaluation equal to zero belongs to this branch and requires a nonzero constant counting polynomial.",
+      "clause": "degree-on-nonnegative-set",
+      "conclusion": "The counting polynomial is nonzero and its degree as a rational number equals the prescribed degree function at that index.",
+      "definitions": "Membership in the nonnegative-degree set is encoded by nonnegative rational evaluation. For a nonzero polynomial, its natural degree agrees with the ordinary polynomial degree.",
+      "dependencies": "This branch uses polynomial natural degree and is paired with the separate negative-degree branch in the same two-level predicate.",
+      "hypotheses": "This branch assumes nonnegative evaluation of the degree polynomial at the current natural index.",
+      "nonvacuity": "The explicit nonzero condition excludes a zero polynomial from passing a degree-zero check through the natural-degree convention.",
+      "quantifiers": "One implication is required for every natural source index, with the sign of the degree function deciding when it applies.",
+      "scope_and_credit": "Definition 1.2 part a gives the degree on the nonnegative-degree set. The frozen definition records its nonzero consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree evaluation zero, the nonnegative branch applies. If the degree polynomial is nonnegative everywhere, the extension has empty domain.",
+      "clause": "negative-degree-extension",
+      "conclusion": "The polynomial is zero on this branch, and the depth is minus one as specified in the preceding manuscript paragraph.",
+      "definitions": "The strict negative inequality is the complement of membership in the nonnegative-degree set. Uniform depth returns minus one on the same branch.",
+      "dependencies": "The same sign test determines both this implication and the branch of the uniform depth function.",
+      "hypotheses": "This extension applies exactly when the degree evaluation is negative and is included for every trial depth.",
+      "nonvacuity": "Early negative-degree indices still enter the all-index count equality, so the forced zero polynomial entails zero counts there.",
+      "quantifiers": "Every natural index with a negative evaluation of the degree function satisfies the extension rule.",
+      "scope_and_credit": "Definition 1.2 part b specifies both extension values. The frozen statement supplies the depth value and this excerpt supplies the polynomial value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Codegree equal to the degree selects the constant coefficient. A larger codegree is assigned zero, and depth minus one admits no natural codegree.",
+      "clause": "codegree-polynomials",
+      "conclusion": "At codegree zero the leading coefficient is tested. For each covered codegree a single polynomial gives the coefficient across all eligible source indices.",
+      "definitions": "The codegree selects the coefficient whose exponent is the degree minus the codegree. The guard gives zero when the codegree exceeds the degree.",
+      "dependencies": "The preceding nonzero degree equality identifies natural degree with the prescribed value. Polynomial coefficient and evaluation operations are supplied by Mathlib.",
+      "hypotheses": "The identity is required on the nonnegative-degree set for each natural codegree bounded by the assigned depth.",
+      "nonvacuity": "The degree guard prevents natural subtraction from selecting the constant coefficient when the codegree is too large. The common polynomial enforces dependence across indices.",
+      "quantifiers": "One sequence of rational coefficient polynomials is chosen before both the source index and the natural codegree vary universally.",
+      "scope_and_credit": "Definition 1.2 part a supplies the codegree rule. For uniform depth the tested codegrees use a cofinal set of rational samples, which suffices for rational interpolation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound includes minus one. Larger depths range over all integers, and the sign guard leaves the extension outside the set at minus one.",
+      "clause": "maximum-uniform-integer-depth",
+      "conclusion": "The chosen depth is attained and all larger uniform integers fail. The negated predicate rules out every coefficient-polynomial witness for such a depth.",
+      "definitions": "Uniform depth assigns the same chosen integer on the nonnegative-degree set and minus one outside it. The outer proposition enforces the lower bound.",
+      "dependencies": "The assertion uses the same two-level predicate on both sides. The full nonnegative-degree set is used in every test.",
+      "hypotheses": "Both the successful test and every larger-depth test use the same counting polynomial family and the same numerical degree polynomial.",
+      "nonvacuity": "The restriction to a largest attainable integer reflects the distinction in Remark 1.5 between a trivial depth assignment and a genuine finite maximum.",
+      "quantifiers": "There is one integer depth for all indices in the nonnegative-degree set. Every strictly larger integer depth is excluded with the polynomial witnesses fixed.",
+      "scope_and_credit": "Question 3.19 says constant depth. The dossier fixes the maximal uniform integer interpretation used in the frozen statement and by the cited proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8f8fd39cc5b64ebbda2866612a662222849eaabacc76f8a58da71f1327a6755",
+  "repository": "lean4human/L4H-20261210-081516-CE0A-BogartJimenezSalazarConstantHomomorphismDepth",
+  "reviewer_operation": "site-review-MHcv07lzZAlsXi1hLAXLED42X01eAbQ0ZstEreCJUkw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the complete existence assertion of Question 3.19 in the dossier’s maximal uniform integer interpretation. Separate clauses cover both graph families, the ordered homomorphism count at every natural index pair, strong polynomiality, numericality, both sign branches of the degree function, guarded codegrees and joint coefficient witnesses, and exclusion of every larger uniform integer depth with the same witnesses. This accounts for Definitions 1.1, 1.2 and 3.2, the graph count definition and the scope clarified by Remark 1.5.",
+  "source_digest": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc",
+  "target_id": "proposition"
+}
