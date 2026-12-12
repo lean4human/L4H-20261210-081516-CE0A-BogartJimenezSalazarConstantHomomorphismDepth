@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist strongly polynomial sequences $(G_q)_{q\\ge 0}$ and $(H_n)_{n\\ge 0}$ of finite simple graphs, polynomials $f_q\\in\\mathbb{Q}[x]$ for $q\\in\\mathbb{N}$, and a numerical degree polynomial $g\\in\\mathbb{Q}[x]$ of positive degree such that\n$$\n\\operatorname{hom}(G_q,H_n)=f_q(n)\\qquad(q,n\\in\\mathbb{N})\n$$\nand the sequence $(f_q)$ has a maximal uniform integer depth?",
+      "id": "families-counts-and-growing-degree",
+      "lean_fragment": "∃ (v w : ℕ → ℕ)\n    (G : (q : ℕ) → SimpleGraph (Fin (v q)))\n    (H : (n : ℕ) → SimpleGraph (Fin (w n)))\n    (f : ℕ → ℚ[X]) (g : ℚ[X]) (d : ℤ),\n    -1 ≤ d ∧ StronglyPolynomial v G ∧ StronglyPolynomial w H ∧\n    (∀ (q : ℕ) (n : ℕ), (homCount (G q) (H n) : ℚ) = (f q).eval (n : ℚ)) ∧\n    0 < g.natDegree ∧ TwoLevel f g (uniformDepth g d) ∧\n    (∀ d' : ℤ, d < d' → ¬ TwoLevel f g (uniformDepth g d'))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite simple graphs $F$ and $A$, $\\operatorname{hom}(F,A)$ counts all adjacency-preserving maps from $F$ to $A$.",
+      "id": "homomorphism-count",
+      "lean_fragment": "noncomputable def BogartJimenezSalazarTarget.homCount {a b : ℕ}\n    (F : SimpleGraph (Fin a)) (G : SimpleGraph (Fin b)) : ℕ :=\n  Nat.card {f : Fin a → Fin b // ∀ i j, F.Adj i j → G.Adj (f i) (f j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence $(A_t)_{t\\ge 0}$ is strongly polynomial if for every fixed finite simple graph $F$ there is a polynomial $p_F\\in\\mathbb{Q}[x]$ with $\\operatorname{hom}(F,A_t)=p_F(t)$ for every $t\\in\\mathbb{N}$, including zero.",
+      "id": "strong-polynomiality",
+      "lean_fragment": "def BogartJimenezSalazarTarget.StronglyPolynomial\n    (v : ℕ → ℕ) (G : (q : ℕ) → SimpleGraph (Fin (v q))) : Prop :=\n  ∀ (a : ℕ) (F : SimpleGraph (Fin a)), ∃ p : ℚ[X],\n    ∀ q : ℕ, (BogartJimenezSalazarTarget.homCount F (G q) : ℚ) = p.eval (q : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree polynomial $g$ takes integer values on all of $\\mathbb{Z}$ and is eventually nonnegative.",
+      "id": "numerical-degree",
+      "lean_fragment": "def BogartJimenezSalazarTarget.Numerical (g : ℚ[X]) : Prop :=\n  ∀ z : ℤ, ∃ k : ℤ, g.eval (z : ℚ) = (k : ℚ)\n\n/-- Definition 1.2. The guards distinguish the parameters where the degree is nonnegative. -/\ndef BogartJimenezSalazarTarget.TwoLevel\n    (f : ℕ → ℚ[X]) (g : ℚ[X]) (e : ℕ → WithTop ℤ) : Prop :=\n  BogartJimenezSalazarTarget.Numerical g ∧\n  (∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → 0 ≤ g.eval (q : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q\\in S$ the polynomial $f_q$ is nonzero with $\\deg f_q=g(q)$.",
+      "id": "degree-on-nonnegative-set",
+      "lean_fragment": "(∀ q : ℕ, 0 ≤ g.eval (q : ℚ) →\n    f q ≠ 0 ∧ ((f q).natDegree : ℚ) = g.eval (q : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q\\notin S$ set $f_q=0$.",
+      "id": "negative-degree-extension",
+      "lean_fragment": "(∀ q : ℕ, g.eval (q : ℚ) < 0 → f q = 0 ∧ e q = ((-1 : ℤ) : WithTop ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q\\in S$ and $r\\in\\mathbb{N}$, let $c_r(q)$ be the coefficient of $x^{g(q)-r}$ in $f_q$ when $r\\le g(q)$, and $0$ when $r>g(q)$. The coefficient condition at depth $d$ is that there is a sequence of polynomials $(\\phi_r)_{r\\ge 0}$ over $\\mathbb{Q}$ such that $c_r(q)=\\phi_r(q)$ for every $q\\in S$ and every $r\\in\\mathbb{N}$ with $r\\le d$.",
+      "id": "codegree-polynomials",
+      "lean_fragment": "∃ φ : ℕ → ℚ[X], ∀ (q : ℕ) (r : ℕ),\n    0 ≤ g.eval (q : ℚ) → (r : WithTop ℤ) ≤ e q →\n      (if r ≤ (f q).natDegree then (f q).coeff ((f q).natDegree - r) else 0) =\n        (φ r).eval (q : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In this formulation, maximal uniform integer depth means that some integer $d\\ge -1$ satisfies the two-level conditions below with depth $d$ on $S=\\{q\\in\\mathbb{N}:g(q)\\ge 0\\}$ and depth $-1$ outside $S$. For the same $(f_q)$ and $g$, no larger integer $d'>d$ satisfies those conditions with depth $d'$ on $S$.",
+      "id": "maximum-uniform-integer-depth",
+      "lean_fragment": "0 < g.natDegree ∧ TwoLevel f g (uniformDepth g d) ∧\n    (∀ d' : ℤ, d < d' → ¬ TwoLevel f g (uniformDepth g d'))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f37443d09dcb219fe270782070ffa47d992f5888",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for two strongly polynomial families of finite simple graphs. It requires their homomorphism counts at every pair of indices to have a numerical degree polynomial of positive degree and a maximum uniform integer depth.",
+      "credit": "Tristram Bogart and Santiago Jiménez-Salazar posed Question 3.19 in the first version of their paper. The cited Trureturing theorem answers the maximal uniform integer depth formulation affirmatively with depth one and a degree function equal to the source index plus five.",
+      "motivation": "Graph homomorphism counts can have a polynomial degree that grows with the source parameter. The question asks whether the longest initial block of coefficients with polynomial dependence on that parameter can still have a fixed finite depth.",
+      "statement": "Do there exist strongly polynomial sequences $(G_q)_{q\\ge 0}$ and $(H_n)_{n\\ge 0}$ of finite simple graphs, polynomials $f_q\\in\\mathbb{Q}[x]$ for $q\\in\\mathbb{N}$, and a numerical degree polynomial $g\\in\\mathbb{Q}[x]$ of positive degree such that\n$$\n\\operatorname{hom}(G_q,H_n)=f_q(n)\\qquad(q,n\\in\\mathbb{N})\n$$\nand the sequence $(f_q)$ has a maximal uniform integer depth?\n\nIn this formulation, maximal uniform integer depth means that some integer $d\\ge -1$ satisfies the two-level conditions below with depth $d$ on $S=\\{q\\in\\mathbb{N}:g(q)\\ge 0\\}$ and depth $-1$ outside $S$. For the same $(f_q)$ and $g$, no larger integer $d'>d$ satisfies those conditions with depth $d'$ on $S$.",
+      "title": "Constant Depth of Graph Homomorphism Counts (Bogart–Jiménez-Salazar, Question 3.19)"
+    },
+    "zh": {
+      "contribution": "目标断言存在两个有限简单图的强多项式序列。每对指标的同态计数均须由相应的计数多项式给出，次数函数须为正次数的数值多项式，并且存在最大的统一整数深度。",
+      "credit": "Tristram Bogart 与 Santiago Jiménez-Salazar在论文第一版提出问题三点一九。所引 Trureturing 定理给出最大统一整数深度的肯定解，深度为一，次数函数等于源图指标加五。",
+      "motivation": "图同态计数多项式的次数可以随源图参数增长。原题询问，从最高次项开始连续满足多项式依赖的系数，能否只有固定的有限深度。",
+      "statement": "是否存在两个由有限简单图组成的强多项式序列 $(G_q)_{q\\ge 0}$ 和 $(H_n)_{n\\ge 0}$、对每个 $q\\in\\mathbb{N}$ 给定的多项式 $f_q\\in\\mathbb{Q}[x]$，以及次数为正的数值多项式 $g\\in\\mathbb{Q}[x]$ 作为次数函数，使得\n$$\n\\operatorname{hom}(G_q,H_n)=f_q(n)\\qquad(q,n\\in\\mathbb{N})\n$$\n且序列 $(f_q)$ 存在最大的统一整数深度？\n\n这里的最大统一整数深度指存在整数 $d\\ge -1$，使在 $S=\\{q\\in\\mathbb{N}:g(q)\\ge 0\\}$ 上取深度 $d$、在 $S$ 外取深度 $-1$ 时满足下述两层条件。固定同一 $(f_q)$ 和 $g$，在 $S$ 上取任何更大的整数深度 $d'>d$ 都无法满足这些条件。",
+      "title": "图同态计数的常值深度（Bogart–Jiménez-Salazar，问题 3.19）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081516-CE0A-BogartJimenezSalazarConstantHomomorphismDepth",
+  "review_scope": {
+    "boundary_cases": "The zero parameter and empty graphs are included. On the negative-degree branch the polynomial is zero and the depth is minus one. A codegree greater than the degree has coefficient zero and a depth of minus one tests no coefficient.",
+    "correspondence": {
+      "conclusion": "There are witnesses whose counts agree with their polynomials for all natural indices and whose two-level conditions hold at a uniform integer depth that no larger uniform integer depth attains for the same polynomials.",
+      "correspondence": "Finite simple graphs are represented by finite labelled carriers. The degree comparison uses a nonzero polynomial on the nonnegative-degree set, while a guarded natural subtraction implements the codegree convention.",
+      "definitions": "Definitions 1.1 and 1.2 specify the numerical degree polynomial and guarded coefficient condition. The opening of section three specifies graph homomorphisms, and Definition 3.2 specifies strong polynomiality.",
+      "hypotheses": "Each of the two existential graph families is strongly polynomial. The degree polynomial takes integer values at all integer arguments, is eventually nonnegative, and has positive degree.",
+      "reviewer": "site-review-MHcv07lzZAlsXi1hLAXLED42X01eAbQ0ZstEreCJUkw",
+      "scope": "The source wording is constant depth. The frozen formulation adopts the dossier reading of a largest uniform integer over the full nonnegative-degree set, with the paper’s extension outside that set. The proposition concerns Question 3.19.",
+      "source_statement": "Question 3.19 on page fourteen asks whether homomorphism counts between two strongly polynomial families can have constant depth while their degree function is a polynomial of positive degree."
+    },
+    "dependencies": "The target imports Mathlib for finite simple graphs, polynomial evaluation, and cardinality. It defines its own homomorphism count, strong polynomiality, and depth conditions. The separate affirmative proof cites the fixed Trureturing declaration.",
+    "domains": "The two graph parameters and all coefficient indices are natural numbers including zero. Numericality quantifies over every integer, and the coefficient, counting, and degree polynomials have rational coefficients.",
+    "nonvacuity": "Remark 1.5 points out that a depth of minus one has no coefficient requirements. Requiring a largest uniform integer prevents infinite-depth families from qualifying through an arbitrary finite depth choice.",
+    "preparer": "site-publication-f37443d09dcb219fe270782070ffa47d992f5888",
+    "reviewer": "site-review-MHcv07lzZAlsXi1hLAXLED42X01eAbQ0ZstEreCJUkw",
+    "source_sha256": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc",
+    "target_digest": "a7720dbab776c1c82f662cf4aacf22b8f962ce4c4af7d551a12b065e8ffc1478"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tristram Bogart",
+      "Santiago Jiménez-Salazar"
+    ],
+    "locator": "§3, Question 3.19, printed and PDF p. 14.",
+    "path": "README.md",
+    "prior_credit": "Bogart and Jiménez-Salazar posed Question 3.19 in version 1. The cited TrureTuring theorem proves the maximal uniform integer depth formulation by constructing strongly polynomial families with degree function q + 5 and maximal uniform depth 1.",
+    "revision": "f37443d09dcb219fe270782070ffa47d992f5888",
+    "sha256": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc"
+  },
+  "source_digest": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc",
+  "sources": {
+    "README.md": {
+      "sha256": "0f0da4b702a8563dc43222693749c702035ca4e1f5178bcd4f8a16844dbbd8bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- Definition 1.1 of arXiv:2609.32077v1. -/\ndef BogartJimenezSalazarTarget.Numerical (g : ℚ[X]) : Prop :=\n  ∀ z : ℤ, ∃ k : ℤ, g.eval (z : ℚ) = (k : ℚ)\n\n/-- Definition 1.2. The guards distinguish the parameters where the degree is nonnegative. -/\ndef BogartJimenezSalazarTarget.TwoLevel\n    (f : ℕ → ℚ[X]) (g : ℚ[X]) (e : ℕ → WithTop ℤ) : Prop :=\n  BogartJimenezSalazarTarget.Numerical g ∧\n  (∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → 0 ≤ g.eval (q : ℚ)) ∧\n  (∀ q : ℕ, 0 ≤ g.eval (q : ℚ) → ((-1 : ℤ) : WithTop ℤ) ≤ e q) ∧\n  (∀ q : ℕ, 0 ≤ g.eval (q : ℚ) →\n    f q ≠ 0 ∧ ((f q).natDegree : ℚ) = g.eval (q : ℚ)) ∧\n  (∀ q : ℕ, g.eval (q : ℚ) < 0 → f q = 0 ∧ e q = ((-1 : ℤ) : WithTop ℤ)) ∧\n  ∃ φ : ℕ → ℚ[X], ∀ (q : ℕ) (r : ℕ),\n    0 ≤ g.eval (q : ℚ) → (r : WithTop ℤ) ≤ e q →\n      (if r ≤ (f q).natDegree then (f q).coeff ((f q).natDegree - r) else 0) =\n        (φ r).eval (q : ℚ)\n\nnoncomputable def BogartJimenezSalazarTarget.uniformDepth\n    (g : ℚ[X]) (d : ℤ) (q : ℕ) : WithTop ℤ :=\n  if 0 ≤ g.eval (q : ℚ) then (d : WithTop ℤ) else ((-1 : ℤ) : WithTop ℤ)\n\n/-- The number of adjacency-preserving maps between finite simple graphs. -/\nnoncomputable def BogartJimenezSalazarTarget.homCount {a b : ℕ}\n    (F : SimpleGraph (Fin a)) (G : SimpleGraph (Fin b)) : ℕ :=\n  Nat.card {f : Fin a → Fin b // ∀ i j, F.Adj i j → G.Adj (f i) (f j)}\n\n/-- Definition 3.2. A polynomial for each test graph works at every natural index. -/\ndef BogartJimenezSalazarTarget.StronglyPolynomial\n    (v : ℕ → ℕ) (G : (q : ℕ) → SimpleGraph (Fin (v q))) : Prop :=\n  ∀ (a : ℕ) (F : SimpleGraph (Fin a)), ∃ p : ℚ[X],\n    ∀ q : ℕ, (BogartJimenezSalazarTarget.homCount F (G q) : ℚ) = p.eval (q : ℚ)\n\nopen BogartJimenezSalazarTarget\n\n/-- Question 3.19 with maximal uniform integer depth. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (v w : ℕ → ℕ)\n    (G : (q : ℕ) → SimpleGraph (Fin (v q)))\n    (H : (n : ℕ) → SimpleGraph (Fin (w n)))\n    (f : ℕ → ℚ[X]) (g : ℚ[X]) (d : ℤ),\n    -1 ≤ d ∧ StronglyPolynomial v G ∧ StronglyPolynomial w H ∧\n    (∀ (q : ℕ) (n : ℕ), (homCount (G q) (H n) : ℚ) = (f q).eval (n : ℚ)) ∧\n    0 < g.natDegree ∧ TwoLevel f g (uniformDepth g d) ∧\n    (∀ d' : ℤ, d < d' → ¬ TwoLevel f g (uniformDepth g d'))\n",
+    "state": "preparing",
+    "target_digest": "a7720dbab776c1c82f662cf4aacf22b8f962ce4c4af7d551a12b065e8ffc1478"
+  },
+  "target_id": "proposition"
+}
